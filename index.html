@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Alifah</title>
+    <!-- Kode ini menyiapkan:Library styling (Tailwind + Font), Mengatur layout fullscreen, Membuat kontainer kalkulator yang centered, rapi, ada sudut lembut, dan bayangan.-->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+	 <link href="style.css" rel="stylesheet">
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex items-center justify-center p-4">
+	
+    <div class="w-full max-w-sm bg-gray-800 rounded-2xl shadow-2xl p-6 space-y-2">
+		<p class="text-center text-lg font-semibold text-gray-200">
+			Alifah Nur Rahmawati<br>
+			1710624087
+		</p>
+        
+        <!-- Bagian kode ini menampilkan gambar status kalkulator yang bisa berubah sesuai kondisi perhitungan. Gambar dibuat agar tampil lebar, rapi, memiliki sudut membulat, dan efek transisi yang halus saat berubah. -->
+        <div>
+            <img id="statusImage" 
+                 src="https://placehold.co/400x100/374151/E5E7EB?text=Kalkulator" 
+                 alt="Status Kalkulator"
+                 class="w-full rounded-lg transition-all duration-300 ease-in-out shadow-inner">
+        </div>
+
+        <!-- Bagian kode ini membuat layar tampilan kalkulator yang: Berwarna gelap dengan efek cekungan, Menampilkan angka dengan ukuran besar dan rapi, Tidak bisa diketik manual (menunggu input dari tombol kalkulator), Ditata rata kanan seperti kalkulator asli -->
+        <div class="bg-gray-900 rounded-lg p-4 shadow-inner">
+            <input type="text" id="display" 
+                   class="w-full bg-transparent text-right text-5xl font-mono text-white border-0 outline-none p-2" 
+                   readonly 
+                   placeholder="0">
+        </div>
+
+        <!-- Kode <div class="grid grid-cols-4 gap-3"> digunakan untuk membuat tata letak tombol kalkulator dalam bentuk grid dengan 4 kolom dan jarak antar tombol. Dengan Tailwind CSS, grid mengaktifkan sistem grid, grid-cols-4 membagi setiap baris menjadi empat bagian yang sama, dan gap-3 memberi jarak antar tombol agar tampilan rapi dan tidak saling menempel. -->
+        <div class="grid grid-cols-4 gap-3">
+            <!-- Kode di bawah menampilkan empat tombol kalkulator, yaitu C, DEL, %, dan /. Masing-masing tombol memiliki atribut data-value yang digunakan JavaScript untuk mengetahui fungsi tombol ketika ditekan. Class btn-calc digunakan untuk konsistensi style dan animasi pada tombol. Sementara class tambahan Tailwind seperti text-2xl, font-bold, rounded-lg, p-5, shadow-md, serta bg-... dan hover:bg-... mengatur tampilan tombol, seperti ukuran teks, ketebalan huruf, warna tombol, radius sudut, efek hover, dan bayangan. Secara keseluruhan, kode ini berfungsi untuk menampilkan tombol kalkulator dengan tampilan yang rapi dan efek interaktif saat ditekan. -->
+            <button data-value="C" class="btn-calc text-2xl font-bold bg-red-600 hover:bg-red-500 rounded-lg p-5 shadow-md text-white">C</button>
+            <button data-value="DEL" class="btn-calc text-2xl font-bold bg-gray-600 hover:bg-gray-500 rounded-lg p-5 shadow-md text-white">DEL</button>
+            <button data-value="%" class="btn-calc text-2xl font-bold bg-gray-600 hover:bg-gray-500 rounded-lg p-5 shadow-md text-white">%</button>
+            <button data-value="/" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">/</button>
+
+            <!--  Kode tersebut menampilkan tombol angka 7, 8, 9 dan tombol operator * (perkalian) pada kalkulator. Setiap tombol memiliki atribut data-value yang menentukan nilai yang akan dikirim ke display saat tombol ditekan. Class btn-calc menandakan bahwa tombol ini termasuk dalam kelompok tombol kalkulator, sementara class Tailwind lainnya seperti text-2xl, font-bold, rounded-lg, p-5, dan shadow-md mengatur tampilan tombol agar terlihat tegas, rapi, serta memiliki efek bayangan. Perbedaan warna tombol, yaitu abu-abu untuk angka dan biru untuk operator, membantu pengguna membedakan fungsi tombol secara visual.  -->
+            <button data-value="7" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">7</button>
+            <button data-value="8" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">8</button>
+            <button data-value="9" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">9</button>
+            <button data-value="*" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">*</button>
+
+            <!--  Kode di bawah berfungsi untuk menampilkan tombol angka 4, 5, 6 serta tombol operator minus (-) pada kalkulator. Setiap tombol memiliki atribut data-value sebagai nilai yang akan dikirim ke layar kalkulator saat ditekan. Class btn-calc menandai bahwa tombol ini bagian dari sistem tombol kalkulator, sementara class Tailwind seperti text-2xl, font-bold, rounded-lg, p-5, dan shadow-md mengatur tampilan agar tombol terlihat besar, jelas, memiliki sudut membulat, dan bayangan. Warna abu-abu digunakan untuk tombol angka, sedangkan warna biru digunakan untuk tombol operator, sehingga pengguna dapat dengan mudah membedakan fungsi masing-masing tombol.  -->
+            <button data-value="4" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">4</button>
+            <button data-value="5" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">5</button>
+            <button data-value="6" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">6</button>
+            <button data-value="-" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">-</button>
+
+            <!-- Kode ini menampilkan tombol angka 1, 2, 3 serta tombol operator tambah (+) pada kalkulator. Setiap tombol memiliki atribut data-value yang menentukan nilai atau simbol yang akan dimasukkan ke layar kalkulator saat tombol tersebut ditekan. Class btn-calc digunakan untuk mengelompokkan tombol sebagai bagian dari sistem kalkulator, sedangkan class Tailwind seperti text-2xl, font-bold, rounded-lg, p-5, shadow-md, dan variasi bg-... berfungsi untuk memberi tampilan tombol yang besar, jelas, memiliki sudut melengkung, bayangan, serta efek saat dihover. Tombol angka menggunakan warna abu-abu, sementara tombol operator menggunakan warna biru untuk memudahkan pengguna membedakan fungsi masing-masing tombol secara visual.  -->
+            <button data-value="1" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">1</button>
+            <button data-value="2" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">2</button>
+            <button data-value="3" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">3</button>
+            <button data-value="+" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">+</button>
+
+            <!--  Kodingan tersebut membuat tiga tombol kalkulator bagian bawah, yaitu tombol angka 0, tombol titik desimal (.), dan tombol sama dengan (=). Tombol 0 diberi kelas col-span-2, artinya lebarnya dibuat dua kolom sehingga lebih panjang dari tombol lainnya. Setiap tombol memiliki atribut data-value untuk menyimpan nilai yang nanti dibaca oleh JavaScript saat tombol ditekan. Kelas-kelas seperti bg-gray-700, hover:bg-gray-600, rounded-lg, p-5, dan shadow-md digunakan untuk memberi tampilan tombol agar terlihat rapi, responsif saat di-hover, dan konsisten dengan desain kalkulator keseluruhan.  -->
+            <button data-value="0" class="btn-calc col-span-2 text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">0</button>
+            <button data-value="." class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">.</button>
+            <button data-value="=" class="btn-calc text-2xl font-bold bg-green-600 hover:bg-green-500 rounded-lg p-5 shadow-md text-white">=</button>
+        </div>
+
+    </div>
+	<script src="js.js"></script>
+</body>
+</html>

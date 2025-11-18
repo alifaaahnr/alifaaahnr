@@ -1,0 +1,98 @@
+/* Font */
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #ffb6d9, #ff8ccf);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* BUKAN center */
+    padding-top: 40px; /* Jarak aman */
+    height: 150vh;
+    margin: 0;
+}
+
+
+/* Container Kalkulator */
+.calculator {
+    background: linear-gradient(145deg, #2b2d42, #1e1f2e);
+    padding: 35px;
+    border-radius: 25px;
+    width: 350px;
+
+    /* Shadow Pink Glow */
+    box-shadow:
+        0 0 25px rgba(255, 140, 212, 0.7),
+        0 0 45px rgba(255, 140, 212, 0.4),
+        0 0 70px rgba(255, 140, 212, 0.2);
+}
+
+/* Judul */
+.calculator h1 {
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+/* Nama + NIM */
+#identity {
+    text-align: center;
+    color: #ff8ddc;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Display */
+#display {
+    width: 100%;
+    height: 65px;
+    border-radius: 12px;
+    border: none;
+    text-align: right;
+    padding: 15px;
+    font-size: 28px;
+    background: #ffe3f5;
+    color: #333;
+
+    /* Inner Shadow */
+    box-shadow: inset 0 0 12px rgba(255, 120, 185, 0.5);
+    margin-bottom: 20px;
+}
+
+/* Grid tombol */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+/* Tombol */
+.btn-calc {
+    padding: 18px;
+    background: linear-gradient(145deg, #ff87c6, #ff6ab5);
+    border: none;
+    border-radius: 14px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+
+    /* Shadow Pink Glow Button*/
+    box-shadow:
+        0 0 10px rgba(255, 130, 200, 0.7),
+        0 0 20px rgba(255, 130, 200, 0.4);
+    
+    transition: all 0.15s ease-in-out;
+}
+
+/* Hover & Klik */
+.btn-calc:hover {
+    background: linear-gradient(145deg, #ff9ad8, #ff75c2);
+}
+.btn-calc:active {
+    transform: scale(0.94);
+}
+
+/* Tombol "=" */
+.equals {
+    background: linear-gradient(145deg, #ff4fae, #ff2e9b);
+}
